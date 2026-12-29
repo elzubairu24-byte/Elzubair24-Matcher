@@ -1,1 +1,82 @@
-# Elzubair24-Matcher
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELZUBAIR24 MATCHER</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d0b;color:white;font-family:Arial,sans-serif}
+header{background:#101713;padding:22px 15px;border-bottom:2px solid #c9a447}
+h1{color:#d5b34e;font-size:23px;margin:0}
+header p{color:#19d477;font-size:12px}
+.container{padding:15px}
+.card{background:#121b16;border:1px solid #263c30;border-radius:12px;padding:17px;margin-bottom:15px}
+.card h3{color:#d5b34e}
+.status{color:#19d477;font-weight:bold}
+select,button{width:100%;padding:14px;margin-top:10px;border-radius:8px;border:none;font-size:15px}
+select{background:#202c24;color:white}
+button{background:#16a765;color:white;font-weight:bold}
+#result{text-align:center;font-size:22px;color:#19d477;margin-top:20px}
+footer{text-align:center;padding:20px;color:#888;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>ELZUBAIR24 MATCHER</h1>
+<p>SMART SIGNALS • MARKET ANALYSIS</p>
+</header>
+<div class="container">
+<div class="card">
+<h3>Dashboard</h3>
+<p>Platform: <span class="status">ONLINE</span></p>
+<p>Account: <span style="color:#d5b34e">DEMO MODE</span></p>
+<p>Auto Trading: DISABLED</p>
+</div>
+<div class="card">
+<h3>Market Selection</h3>
+<select id="market">
+<option>Volatility 10 Index</option>
+<option>Volatility 25 Index</option>
+<option>Volatility 50 Index</option>
+<option>Volatility 75 Index</option>
+<option>Volatility 100 Index</option>
+<option>Crash 300 Index</option>
+<option>Crash 500 Index</option>
+<option>Boom 300 Index</option>
+<option>Boom 500 Index</option>
+</select>
+<button onclick="generateSignal()">GENERATE DEMO SIGNAL</button>
+<div id="result">WAITING FOR SIGNAL</div>
+<p style="text-align:center;color:#aaa;font-size:12px">
+Simulated signals only. Not live predictions.
+</p>
+</div>
+<div class="card">
+<h3>Signal History</h3>
+<div id="history">No signals generated yet.</div>
+</div>
+<div class="card">
+<h3>Trading Controls</h3>
+<p>Manual signals: Available</p>
+<p>Automatic signals: Coming soon</p>
+<p>Deriv API: Not connected</p>
+<p>Automated trading: Disabled</p>
+</div>
+</div>
+<footer>ELZUBAIR24 MATCHER © 2026</footer>
+<script>
+function generateSignal(){
+const market=document.getElementById("market").value;
+const signals=["BUY","SELL","WAIT"];
+const signal=signals[Math.floor(Math.random()*3)];
+document.getElementById("result").innerText=signal;
+const history=document.getElementById("history");
+if(history.innerText==="No signals generated yet.")history.innerHTML="";
+const item=document.createElement("p");
+item.innerText=market+" — "+signal+" (SIMULATED)";
+history.prepend(item);
+}
+</script>
+</body>
+</html>
